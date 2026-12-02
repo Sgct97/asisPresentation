@@ -234,6 +234,16 @@
   }
   .btn:hover, .btn:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--paper-hi); outline: none; }
 
+
+  /* ---------- TEXT UPDATES ---------- */
+  .sms { max-width: 880px; margin: 0 auto; padding: 0 20px 96px; }
+  .sms-card { border: 1px solid var(--rule); background: var(--paper-hi); padding: 36px 32px; text-align: center; }
+  .sms-card h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 4.4vw, 38px); line-height: 1.15; }
+  .sms-card .cta { font-family: var(--serif); font-size: clamp(24px, 3.6vw, 30px); margin-top: 14px; color: var(--ink); }
+  .sms-card .cta strong { color: var(--gold); font-weight: 600; letter-spacing: .04em; }
+  .sms-card .fine { font-size: 14px; color: var(--ink-faint); margin: 16px auto 0; max-width: 56ch; }
+  .sms-card .actions { justify-content: center; }
+
   footer {
     text-align: center; padding: 28px 20px 44px;
     border-top: 1px solid var(--rule);
@@ -628,11 +638,23 @@
       </div>
     </div>
   </section>
+
+  <section class="sms reveal" aria-labelledby="sms-h">
+    <div class="sms-card">
+      <h2 id="sms-h">Get Advent updates by text</h2>
+      <p class="cta">Text <strong>ADVENT</strong> to <a href="sms:+17279101299?&amp;body=ADVENT">(727) 910-1299</a></p>
+      <p class="fine">By texting ADVENT you agree to receive recurring text updates from Bay Pines Lutheran Church about services and church events. Msg frequency varies. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out. Consent is not required to attend. See our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</p>
+      <div class="actions">
+        <a class="btn" href="sms:+17279101299?&amp;body=ADVENT">Text ADVENT</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <span class="ah">O come, let us adore Him</span>
-  <a href="https://baypineslutheranchurch.org/">Bay Pines Lutheran Church</a> · Seminole, Florida
+  <a href="https://baypineslutheranchurch.org/">Bay Pines Lutheran Church</a> · Seminole, Florida<br>
+  <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Text Terms</a>
 </footer>
 
 <script>
