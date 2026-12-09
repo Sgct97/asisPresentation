@@ -130,9 +130,9 @@
   .single .ev .num.range { font-size: 12.5pt; line-height: 1.2; }
   .single .ev .dow { font-size: 5.3pt; }
   .single .ev h3 { font-size: 11pt; }
-  .single .ev .when.one-line { white-space: nowrap; }
-  .single .ev .when.one-line .note { font-size: 5.6pt; margin-left: .25em; }
-  .single .ev .when .sep { color: var(--gold); margin: 0 .45em; font-weight: 400; }
+  /* Kids row: two times side by side, each with its label underneath */
+  .single .ev .when.slots { display: flex; gap: .2in; line-height: 1.2; }
+  .single .ev .when.slots .note { display: block; margin-left: 0; font-size: 6.4pt; line-height: 1.2; white-space: nowrap; }
   .single .ev .when { font-size: 7.3pt; margin-top: 1px; line-height: 1.4; }
   .single .visit { width: 100%; grid-template-columns: .8in 1fr; gap: .11in; margin-top: .1in; }
   .single .qrbox { padding: 4px; }
@@ -334,7 +334,7 @@
         <div class="d"><span class="mon">Dec</span><span class="num">17</span><span class="dow">Thursday</span></div>
         <div>
           <h3>Kids Christmas Service</h3>
-          <p class="when one-line">10:00 am <span class="note">Rehearsal, open to all</span><span class="sep">·</span>6:00 pm <span class="note">Service</span></p>
+          <p class="when slots"><span class="slot">10:00 am<span class="note">Rehearsal, open to all</span></span><span class="slot">6:00 pm<span class="note">Service</span></span></p>
         </div>
       </li>
       <li class="ev">
