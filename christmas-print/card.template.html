@@ -124,12 +124,15 @@
   .single .verse cite { display: inline; font-size: 4.7pt; margin-left: .5em; white-space: nowrap; }
   .single .manger { width: 1.35in; margin-top: 0; }
   .single .events { width: 100%; margin-top: .1in; border-top: .6px solid var(--rule); }
-  .single .ev { grid-template-columns: .56in 1fr; gap: .08in; padding: .042in 0; align-items: center; }
+  .single .ev { grid-template-columns: .56in 1fr; gap: .08in; padding: .05in 0; align-items: center; }
   .single .ev .mon { font-size: 5.3pt; }
   .single .ev .num { font-size: 17pt; }
   .single .ev .num.range { font-size: 12.5pt; line-height: 1.2; }
   .single .ev .dow { font-size: 5.3pt; }
   .single .ev h3 { font-size: 11pt; }
+  .single .ev .when.one-line { white-space: nowrap; }
+  .single .ev .when.one-line .note { font-size: 5.6pt; margin-left: .25em; }
+  .single .ev .when .sep { color: var(--gold); margin: 0 .45em; font-weight: 400; }
   .single .ev .when { font-size: 7.3pt; margin-top: 1px; line-height: 1.4; }
   .single .visit { width: 100%; grid-template-columns: .8in 1fr; gap: .11in; margin-top: .1in; }
   .single .qrbox { padding: 4px; }
@@ -225,7 +228,7 @@
         <div class="d"><span class="mon">Dec</span><span class="num">17</span><span class="dow">Thursday</span></div>
         <div>
           <h3>Kids Christmas Service</h3>
-          <p class="when">10:00 am <span class="note">Rehearsal, open to all</span><br>6:00 pm <span class="note">Service</span></p>
+          <p class="when one-line">10:00 am <span class="note">Rehearsal, open to all</span><span class="sep">·</span>6:00 pm <span class="note">Service</span></p>
         </div>
       </li>
       <li class="ev">
