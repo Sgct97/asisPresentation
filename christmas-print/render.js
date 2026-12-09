@@ -7,7 +7,8 @@ const url = 'file://' + path.join(__dirname, 'card.html');
   const p = await b.newPage();
   for (const [q, out, w, h] of [
     ['', 'adore-him-card-print.pdf', '3.25in', '5.25in'], ['?trim', 'adore-him-card-3x5.pdf', '3in', '5in'],
-    ['?single', 'adore-him-card-single-print.pdf', '3.25in', '5.25in'], ['?single&trim', 'adore-him-card-single-3x5.pdf', '3in', '5in']]) {
+    ['?single', 'adore-him-card-single-print.pdf', '3.25in', '5.25in'], ['?single&trim', 'adore-him-card-single-3x5.pdf', '3in', '5in'],
+    ['?all', 'adore-him-card-single-all-print.pdf', '3.25in', '5.25in'], ['?all&trim', 'adore-him-card-single-all-3x5.pdf', '3in', '5in']]) {
     await p.goto(url + q, { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready);
     await p.pdf({ path: path.join(__dirname, out), width: w, height: h, printBackground: true, preferCSSPageSize: true });
   }
@@ -20,6 +21,8 @@ const url = 'file://' + path.join(__dirname, 'card.html');
     await sheets[1].screenshot({ path: path.join(__dirname, `back${suffix}.png`) });
     await pv.goto(url + q + '&single', { waitUntil: 'networkidle' }); await pv.evaluate(() => document.fonts.ready);
     await (await pv.$('.sheet.one')).screenshot({ path: path.join(__dirname, `single${suffix}.png`) });
+    await pv.goto(url + q + '&all', { waitUntil: 'networkidle' }); await pv.evaluate(() => document.fonts.ready);
+    await (await pv.$('.sheet.all')).screenshot({ path: path.join(__dirname, `single-all${suffix}.png`) });
   }
   await b.close();
 })();
