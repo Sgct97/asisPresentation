@@ -37,7 +37,17 @@ def lights(w=312, h=70):
             '<stop offset="0" stop-color="#ffb450" stop-opacity=".65"/><stop offset="1" stop-color="#ffb450" stop-opacity="0"/>'
             '</radialGradient></defs>' + ''.join(out) + '</svg>')
 
+# the single-sided card needs its own copy of the art, with its own ids
+def suffixed(svg, sfx):
+    for i in re.findall(r'id="([^"]+)"', svg):
+        svg = svg.replace(f'id="{i}"', f'id="{i}{sfx}"').replace(f'url(#{i})', f'url(#{i}{sfx})')
+    return svg
+straw_js = (straw_js.replace('(function straw() {', "['straw', 'straw-s'].forEach(function straw(id) {")
+                    .replace("document.getElementById('straw');", 'document.getElementById(id); if (!g) return;'))
+straw_js = straw_js[:straw_js.rstrip().rfind('})();')] + '});'
+
 html = (here / 'card.template.html').read_text()
+html = html.replace('{{MANGER_S}}', suffixed(manger, '-s')).replace('{{QR_S}}', qr).replace('{{LIGHTS_S}}', suffixed(lights(), '-s'))
 html = html.replace('{{MANGER}}', manger).replace('{{STRAW_JS}}', straw_js).replace('{{QR}}', qr).replace('{{LIGHTS}}', lights())
 (here / 'card.html').write_text(html)
 print('wrote card.html')

@@ -99,12 +99,49 @@
   .sms strong { font-weight: 500; color: var(--ember); letter-spacing: .04em; }
   .sms .fine { font-size: 4.8pt; color: var(--ink-faint); line-height: 1.35; margin-top: 2px; }
   .back .close { text-align: center; font-family: var(--serif); font-style: italic; font-size: 10pt; color: var(--ink-soft); margin-top: .07in; }
+
+  /* which card to print: the two-sided pair (default) or the single-sided one (?single) */
+  .sheet.one { display: none; }
+  .single-only .sheet.two { display: none; }
+  .single-only .sheet.one { display: block; }
+
+  /* ---------------- SINGLE-SIDED ---------------- */
+  .single {
+    background:
+      radial-gradient(ellipse 60% 26% at 50% 30%, #fbefd2 0%, rgba(251,239,210,0) 70%),
+      radial-gradient(ellipse 100% 60% at 50% 32%, #f1e3c7 0%, var(--paper) 62%, #e2d0b0 100%);
+  }
+  .single .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 90% 80% at 50% 40%, transparent 55%, rgba(120,78,38,.22) 100%); }
+  .single .beam {
+    position: absolute; left: 50%; top: -.4in; width: 4in; height: 2.9in; transform: translateX(-50%);
+    background: linear-gradient(180deg, rgba(255,250,235,.8) 0%, rgba(255,244,220,.35) 70%, transparent 100%);
+    clip-path: polygon(42% 0, 58% 0, 80% 100%, 20% 100%);
+    filter: blur(8px);
+  }
+  .single .inner { position: absolute; inset: .52in .27in .24in; display: flex; flex-direction: column; align-items: center; }
+  .single h1 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 34pt; line-height: .9; margin-top: .05in; text-shadow: 0 0 14px rgba(255,214,140,.95); }
+  .single .manger { width: 1.35in; margin-top: .06in; }
+  .single .events { width: 100%; margin-top: .1in; border-top: .6px solid var(--rule); }
+  .single .ev { grid-template-columns: .5in 1fr; gap: .08in; padding: .05in 0; align-items: center; }
+  .single .ev .mon { font-size: 4.8pt; }
+  .single .ev .num { font-size: 15pt; }
+  .single .ev .num.range { font-size: 11pt; line-height: 1.2; }
+  .single .ev .dow { font-size: 4.8pt; }
+  .single .ev h3 { font-size: 10pt; }
+  .single .ev .when { font-size: 6.6pt; margin-top: 1px; line-height: 1.4; }
+  .single .visit { width: 100%; grid-template-columns: .72in 1fr; gap: .1in; margin-top: .09in; }
+  .single .qrbox { padding: 4px; }
+  .single .scan { font-size: 5pt; }
+  .single address { font-size: 8pt; line-height: 1.25; margin-top: 2px; }
+  .single .sms-line { font-size: 6.6pt; margin-top: 4px; }
+  .single .sms-line strong { font-weight: 500; color: var(--ember); letter-spacing: .04em; }
+  .single .fine { font-size: 4.5pt; color: var(--ink-faint); line-height: 1.35; margin-top: 2px; }
 </style>
 </head>
 <body>
 
 <!-- FRONT -->
-<div class="sheet"><div class="card front">
+<div class="sheet two"><div class="card front">
   <div class="beam"></div>
   <div class="vignette"></div>
   {{LIGHTS}}
@@ -118,7 +155,7 @@
 </div></div>
 
 <!-- BACK -->
-<div class="sheet"><div class="card back">
+<div class="sheet two"><div class="card back">
   <div class="inner">
     <div class="head"><h2>Come and worship</h2><span>December 2026</span></div>
     <ol class="events">
@@ -169,7 +206,59 @@
   </div>
 </div></div>
 
+<!-- SINGLE-SIDED: everything on one face -->
+<div class="sheet one"><div class="card single">
+  <div class="beam"></div>
+  <div class="vignette"></div>
+  {{LIGHTS_S}}
+  <div class="inner">
+    <p class="eyebrow">Bay Pines Lutheran<span class="dot">·</span>Christmas 2026</p>
+    <h1>Adore Him</h1>
+    <div class="manger">{{MANGER_S}}</div>
+    <ol class="events">
+      <li class="ev">
+        <div class="d"><span class="mon">Dec</span><span class="num">17</span><span class="dow">Thursday</span></div>
+        <div>
+          <h3>Kids Christmas Service</h3>
+          <p class="when">10:00 am <span class="note">Rehearsal, open to all</span><br>6:00 pm <span class="note">Service</span></p>
+        </div>
+      </li>
+      <li class="ev">
+        <div class="d"><span class="mon">Dec</span><span class="num range">18<span class="dash">–</span>20</span><span class="dow">Fri – Sun</span></div>
+        <div>
+          <h3>Be the Light</h3>
+          <p class="when">6:00 pm – 10:00 pm</p>
+        </div>
+      </li>
+      <li class="ev">
+        <div class="d"><span class="mon">Dec</span><span class="num">24</span><span class="dow">Thursday</span></div>
+        <div>
+          <h3>Christmas Eve</h3>
+          <p class="when">4:00 pm &amp; 6:00 pm</p>
+        </div>
+      </li>
+      <li class="ev">
+        <div class="d"><span class="mon">Dec</span><span class="num">25</span><span class="dow">Friday</span></div>
+        <div>
+          <h3>Christmas Day</h3>
+          <p class="when">9:30 am</p>
+        </div>
+      </li>
+    </ol>
+    <div class="visit">
+      <div class="qrbox">{{QR_S}}</div>
+      <div>
+        <p class="scan">Scan for details</p>
+        <address>Bay Pines Lutheran Church<br>7589 113th Lane, Seminole<br>727-391-1810</address>
+        <p class="sms-line">Text <strong>ADVENT</strong> to (727) 910-1299</p>
+        <p class="fine">Recurring msgs from Bay Pines Lutheran Church. Msg frequency varies. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out.</p>
+      </div>
+    </div>
+  </div>
+</div></div>
+
 <script>
+  if (location.search.includes('single')) document.documentElement.classList.add('single-only');
   if (location.search.includes('guides')) document.documentElement.classList.add('guides');
   if (location.search.includes('trim')) document.documentElement.classList.add('trim');
   {{STRAW_JS}}
